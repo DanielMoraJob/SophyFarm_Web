@@ -1,0 +1,105 @@
+<div class="bg-white shadow-md rounded-xl p-6 max-w-4xl mx-auto">
+
+  <!-- Header -->
+  <div class="mb-6">
+    <h3 class="text-xl font-semibold text-gray-800">
+      {{ isEditMode() ? 'Editar Usuario' : 'Crear Usuario' }}
+    </h3>
+    <p class="text-sm text-gray-500">
+      Completa la información del usuario
+    </p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="grid grid-cols-2 gap-6">
+
+    <!-- Nombre -->
+    <div class="flex flex-col">
+      <label class="label">Nombre</label>
+      <input formControlName="firstName" class="input" />
+      @if(form.get('firstName')?.touched && form.get('firstName')?.invalid) {
+        <span class="error">Requerido</span>
+      }
+    </div>
+
+    <!-- Apellido -->
+    <div class="flex flex-col">
+      <label class="label">Apellido</label>
+      <input formControlName="lastName" class="input" />
+      @if(form.get('lastName')?.touched && form.get('lastName')?.invalid) {
+        <span class="error">Requerido</span>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="col-span-2 flex flex-col">
+      <label class="label">Correo</label>
+      <input formControlName="email" class="input" />
+      @if(form.get('email')?.touched && form.get('email')?.invalid) {
+        <span class="error">Correo inválido</span>
+      }
+    </div>
+
+    <!-- Rol -->
+    <div class="flex flex-col">
+      <label class="label">Rol</label>
+      <select formControlName="rol" class="input">
+        <option [ngValue]="1">Administrador</option>
+        <option [ngValue]="2">Asistente</option>
+      </select>
+    </div>
+
+    <!-- Estado -->
+    <div class="flex flex-col">
+      <label class="label">Estado</label>
+      <select formControlName="status" class="input">
+        <option [ngValue]="1">Activo</option>
+        <option [ngValue]="2">Inactivo</option>
+      </select>
+    </div>
+
+    <!-- Password solo create -->
+    @if(!isEditMode()) {
+      <div class="col-span-2 flex flex-col">
+        <label class="label">Contraseña</label>
+        <input type="password" formControlName="password" class="input" />
+        @if(form.get('password')?.touched && form.get('password')?.invalid) {
+          <span class="error">Mínimo 4 caracteres</span>
+        }
+      </div>
+    }
+
+    <!-- Error backend -->
+    @if(errorMessage()) {
+      <div class="col-span-2 text-center text-red-500 text-sm">
+        {{ errorMessage() }}
+      </div>
+    }
+
+    <!-- Acciones -->
+    <div class="col-span-2 flex justify-end gap-3 mt-4">
+
+      <!-- Cancelar -->
+      <button
+        type="button"
+        (click)="router.navigate(['/users'])"
+        class="px-4 py-2 border rounded-lg text-gray-600 hover:bg-gray-100 transition">
+        Cancelar
+      </button>
+
+      <!-- Guardar -->
+      <button
+        type="submit"
+        [disabled]="form.invalid || loading()"
+        class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition disabled:bg-gray-400"
+      >
+        {{ loading()
+            ? (isEditMode() ? 'Actualizando...' : 'Creando...')
+            : (isEditMode() ? 'Actualizar' : 'Crear')
+        }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

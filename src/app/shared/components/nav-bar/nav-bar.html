@@ -1,0 +1,72 @@
+<aside class="w-64 h-screen bg-white border-r shadow-sm flex flex-col">
+
+  <!-- Logo -->
+  <div class="p-6 border-b">
+    <h1 class="text-2xl font-extrabold text-blue-600">SophyFarm 💊</h1>
+    <p class="text-xs text-gray-500">Sistema farmacéutico</p>
+  </div>
+
+  <!-- Menú -->
+  <nav class="flex-1 p-4 space-y-2">
+
+    <a routerLink="/home"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      📊
+      <span class="font-medium">Home</span>
+    </a>
+
+    <a routerLink="/products"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      💊
+      <span class="font-medium">Productos</span>
+    </a>
+
+    <a routerLink="/movements"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      📦
+      <span class="font-medium">Movimientos</span>
+    </a>
+
+    <a routerLink="/batchs"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      🧾
+      <span class="font-medium">Lotes</span>
+    </a>
+
+    <a routerLink="/users"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      👥
+      <span class="font-medium">Usuarios</span>
+    </a>
+
+    <a routerLink="/reports"
+       routerLinkActive="bg-blue-50 text-blue-600"
+       class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition">
+      📈
+      <span class="font-medium">Reportes</span>
+    </a>
+
+  </nav>
+
+  <!-- Usuario -->
+  <div class="p-4 border-t">
+
+    <div class="mb-3">
+      <p class="text-sm font-semibold text-gray-800">Admin</p>
+      <p class="text-xs text-gray-500">Administrador</p>
+    </div>
+
+    <button
+      (click)="logout()"
+      class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+</aside>

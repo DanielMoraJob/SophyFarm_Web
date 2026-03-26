@@ -1,0 +1,19 @@
+<div class="flex h-screen bg-gray-100">
+
+  <app-nav-bar></app-nav-bar>
+
+  <div class="flex-1 flex flex-col">
+
+    <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
+      <h2 class="text-lg font-semibold text-gray-800">
+        {{ title() }}
+      </h2>
+    </header>
+
+    <main class="flex-1 p-6 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>
